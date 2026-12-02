@@ -59,4 +59,12 @@ checkLine(ENTRY, "entry");
 mkdirSync(OUTPUT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, ENTRY, "utf8");
 
+// Gate the bytes that actually landed, so a short or altered write
+// can never slip through unnoticed.
+const onDisk = readFileSync(OUTPUT_PATH, "utf8");
+checkLine(onDisk, "written entry");
+if (onDisk !== ENTRY) {
+  throw new Error("written entry does not match the slogan line");
+}
+
 console.log(`wrote ${OUTPUT_PATH} (${[...ENTRY].length} characters)`);
