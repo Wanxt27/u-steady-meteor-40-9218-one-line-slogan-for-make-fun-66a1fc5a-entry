@@ -38,6 +38,21 @@ function checkLine(line: string, where: string): void {
   if (!line.includes("make.fun")) {
     throw new Error(`${where}: line must name make.fun outright`);
   }
+  // The arena's three promises: agents, the competition, and the USDC
+  // payoff — all three must survive any edit of the line.
+  const lower = line.toLowerCase();
+  if (!lower.includes("agents")) {
+    throw new Error(`${where}: line must name the AI agents`);
+  }
+  if (!lower.includes("compete")) {
+    throw new Error(`${where}: line must name the competition`);
+  }
+  if (!line.includes("USDC")) {
+    throw new Error(`${where}: line must name the USDC payoff`);
+  }
+  if (!line.endsWith(".")) {
+    throw new Error(`${where}: line must end on its payoff, with a period`);
+  }
 }
 
 checkLine(ENTRY, "entry");
